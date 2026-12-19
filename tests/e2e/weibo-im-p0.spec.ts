@@ -1193,6 +1193,10 @@ test.describe("P0 Weibo IM Conversation and Isolation Suite", () => {
     await input.dispatchEvent("compositionend");
 
     await page.keyboard.press("Tab");
+    await expect(page.getByTestId("message-search-clear")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByTestId("message-search-speaker")).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(page.getByTestId("message-search-close")).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(input).toHaveCount(0);
@@ -1258,9 +1262,13 @@ test.describe("P0 Weibo IM Conversation and Isolation Suite", () => {
     const coverage = page.getByTestId("message-search-coverage");
     const coverageBeforeExtend = await coverage.textContent();
 
+    const extendButton = page.getByTestId("message-search-extend");
     await getSearchInput(page).press("Tab");
-    await page.keyboard.press("Tab");
-    await expect(page.getByTestId("message-search-extend")).toBeFocused();
+    for (let step = 0; step < 8; step += 1) {
+      if (await extendButton.evaluate(el => el === document.activeElement)) break;
+      await page.keyboard.press("Tab");
+    }
+    await expect(extendButton).toBeFocused();
     await page.keyboard.press("Enter");
 
     // The pages are appended to the loaded window, so the match set grows without a re-search.

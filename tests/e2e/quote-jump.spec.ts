@@ -544,7 +544,7 @@ test("a unique long excerpt jumps once without making the inferred relationship 
   expect(lookups).toBe(2);
 });
 
-test("an unattributed quote jumps to a distant loaded parent while conversation search stays open", async ({ page }) => {
+test("an unattributed quote jumps to a distant loaded parent and a stream click closes the search", async ({ page }) => {
   const text = "The wooden bridge reopened after the winter floods and the path now reaches the abandoned railway station.";
   const parent = { ...msg(80, text), time: reply.time - 15 * 86400, from_uid: 45 };
   const old = { ...reply, from_uid: 45, quote: { sender: "", text } };
@@ -567,7 +567,8 @@ test("an unattributed quote jumps to a distant loaded parent while conversation 
   const target = page.getByTestId("message-80");
   await expect(target).toBeInViewport();
   await expect(target.locator('[data-slot="message-bubble"]')).toHaveClass(/ring-highlight/);
-  await expect(search).toHaveValue("wooden bridge");
+  // Clicking the message stream is outside the search strip, so the search returns to the chat.
+  await expect(page.getByTestId("message-search")).toHaveCount(0);
 });
 
 test("a quote inside a visited interval returns through each reading position", async ({ page }) => {

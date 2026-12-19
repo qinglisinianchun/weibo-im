@@ -310,6 +310,7 @@ export const MessageBubble = React.memo(function MessageBubble({
       </div>
       {!recalled && <div className={cn("flex shrink-0 self-center items-center gap-0.5 text-muted-foreground",
         favorited ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100")}>
+        <Button type="button" variant="ghost" size="icon-xs" title="引用回复" aria-label="引用回复" onClick={() => onReply(message)}><Reply /></Button>
         {onToggleFavorite && <Button type="button" variant="ghost" size="icon-xs"
           data-testid="message-favorite-toggle" title={favorited ? "取消收藏" : "收藏消息"}
           aria-label={favorited ? "取消收藏" : "收藏消息"} aria-pressed={favorited}
@@ -317,7 +318,6 @@ export const MessageBubble = React.memo(function MessageBubble({
           className={favorited ? "text-warning hover:bg-warning/10 hover:text-warning" : undefined}>
           <Star className={favorited ? "fill-current" : undefined} />
         </Button>}
-        <Button type="button" variant="ghost" size="icon-xs" title="引用回复" aria-label="引用回复" onClick={() => onReply(message)}><Reply /></Button>
         {onLike && <Button type="button" variant="ghost" size="icon-xs" title={liked ? "取消点赞" : "点赞"}
           aria-label={liked ? "取消点赞" : "点赞"} aria-pressed={liked} disabled={busy} onClick={toggleLike}><ThumbsUp /></Button>}
       </div>}

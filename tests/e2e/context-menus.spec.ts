@@ -39,7 +39,7 @@ test("copies the original body, selection and link, and opens the same URL as th
   await menu.getByRole("menuitem", { name: "复制所选文字" }).click();
   await expect.poll(clipboard).toBe("Reading");
 
-  const anchor = row.getByRole("link");
+  const anchor = row.getByRole("link").filter({ hasText: link });
   await anchor.click({ button: "right" });
   await expect(menu.getByText("复制所选文字")).toHaveCount(0);
   await menu.getByRole("menuitem", { name: "复制链接地址" }).click();
