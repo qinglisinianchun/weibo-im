@@ -283,6 +283,7 @@ export function MemberCombobox({
                 key={member.id}
                 type="button"
                 role="option"
+                tabIndex={-1}
                 aria-selected={index === activeIndex}
                 data-testid={testId ? `${testId}-option` : undefined}
                 data-member-id={member.id}

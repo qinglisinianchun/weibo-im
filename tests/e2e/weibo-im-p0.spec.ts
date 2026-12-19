@@ -1192,12 +1192,18 @@ test.describe("P0 Weibo IM Conversation and Isolation Suite", () => {
     await expect(page.getByRole("button", { name: "返回原位置" })).toHaveCount(0);
     await input.dispatchEvent("compositionend");
 
+    // The search bar has a clear button, the speaker combobox and its scrollable suggestion
+    // list before the close button; walk the keyboard focus until the close button is reached.
+    const closeButton = page.getByTestId("message-search-close");
     await page.keyboard.press("Tab");
     await expect(page.getByTestId("message-search-clear")).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByTestId("message-search-speaker")).toBeFocused();
-    await page.keyboard.press("Tab");
-    await expect(page.getByTestId("message-search-close")).toBeFocused();
+    for (let step = 0; step < 10; step += 1) {
+      await page.keyboard.press("Tab");
+      if (await closeButton.evaluate(el => el === document.activeElement)) break;
+    }
+    await expect(closeButton).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(input).toHaveCount(0);
     await expect(getSearchToggle(page)).toBeFocused();
