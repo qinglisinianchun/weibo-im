@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-update",
+  "description": "Check the configured release feed and install the version confirmed in Settings.",
+  "windows": ["main"],
+  "remote": { "urls": ["http://127.0.0.1:43183", "http://localhost:3000", "http://localhost:3108"] },
+  "permissions": ["allow-check-desktop-update", "allow-install-desktop-update"]
+}

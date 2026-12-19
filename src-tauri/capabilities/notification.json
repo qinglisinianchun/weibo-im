@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "notification",
+  "description": "Lets the app's own loopback UI post new-message banners to the operating system notification centre, and nothing else. The main window loads http://127.0.0.1:43183 when packaged and a localhost port in development, which Tauri treats as remote origins that are denied IPC by default, so each supported origin is named here exactly as 'weibo-login' does. Only two of the plugin's sixteen commands are granted: 'notify' to post a banner, and 'is-permission-granted' because the plugin's injected script queries it once per page load. 'request-permission' is deliberately absent - on desktop it always answers 'granted' and changes nothing, since the real switch lives in the operating system's own settings. Scheduling, channels and listing active notifications are absent because nothing in this app uses them. The 'weibo-login' window - the one that shows Weibo's real sign-in page - is missing from this capability too, so that remote page cannot post notifications in our name (ADR-0005 section V).",
+  "windows": [
+    "main"
+  ],
+  "remote": {
+    "urls": [
+      "http://127.0.0.1:43183",
+      "http://localhost:3000",
+      "http://localhost:3108"
+    ]
+  },
+  "permissions": [
+    "allow-record-notification-diagnostic",
+    "notification:allow-notify",
+    "notification:allow-is-permission-granted"
+  ]
+}

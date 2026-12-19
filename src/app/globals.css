@@ -1,0 +1,374 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Streamdown ships its renderers with Tailwind classes baked in, and Tailwind v4 does not scan
+ * `node_modules` on its own. Without this the agent transcript's code blocks and tables render
+ * unstyled. Upstream documents exactly this line; the path is relative to this file.
+ */
+@source "../../node_modules/streamdown/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-bubble-self: var(--bubble-self);
+  --color-bubble-self-border: var(--bubble-self-border);
+  --color-bubble-mention: var(--bubble-mention);
+  --color-bubble-mention-border: var(--bubble-mention-border);
+  --color-bubble-recalled: var(--bubble-recalled);
+  --color-bubble-recalled-border: var(--bubble-recalled-border);
+  --color-notice: var(--notice);
+  --color-notice-foreground: var(--notice-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-warning-border: var(--warning-border);
+  /*
+   * Type scale (S-45).
+   *
+   * Every step is two pixels above the scale this app shipped with, which is the "one size
+   * bigger everywhere" the product asked for, expressed once instead of at 140 call sites.
+   * `2xs` / `3xs` / `4xs` exist because the dense IM chrome genuinely needs steps below
+   * Tailwind's `xs`; before this they were written as `text-[10px]` and friends, which no
+   * token could ever reach. Rule of thumb when editing: never write `text-[Npx]` again.
+   *
+   *   4xs 10px · 3xs 11px · 2xs 12px · xs 13px · sm 14px · base 16px · lg 18px · xl 20px
+   */
+  --text-4xs: 0.625rem;
+  --text-4xs--line-height: calc(0.875 / 0.625);
+  --text-3xs: 0.6875rem;
+  --text-3xs--line-height: calc(1 / 0.6875);
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: calc(1.125 / 0.75);
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: calc(1.25 / 0.8125);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.375 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.875 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2.125 / 1.5);
+  --text-3xl: 2rem;
+  --text-3xl--line-height: calc(2.375 / 2);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Warm IM palette, promoted from literal hex at the call sites to the shadcn token layer (S-45).
+ *
+ * The app used to paint itself with `bg-[#FAF8F5]`, `border-[#E5DFD5]`, `text-stone-500` and
+ * friends — roughly 300 hard-coded values that no theme could reach and that drifted apart
+ * (three near-identical border greys: #E5DFD5, #E7E1D8, #E2DBD0). Declaring the palette once
+ * here means `bg-background` / `border-border` / `text-muted-foreground` are the whole
+ * vocabulary, the shadcn primitives stop painting themselves neutral without per-call-site
+ * overrides, and a future dark mode is a second block rather than a rewrite.
+ *
+ * The `--surface-*` and message-state tokens below exist because the IM has real semantics the
+ * stock shadcn set has no name for: the paper the conversation sits on, the bubble for a message
+ * you sent, the tint for one that mentions you.
+ */
+:root {
+  --background: #faf8f5;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #ea580c;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f2ec;
+  --secondary-foreground: #44403c;
+  --muted: #f0ebe2;
+  --muted-foreground: #78716c;
+  --accent: #fff7ed;
+  --accent-foreground: #c2410c;
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+  --border: #e5dfd5;
+  --input: #e5dfd5;
+  --ring: #fb923c;
+  --chart-1: #ea580c;
+  --chart-2: #d97706;
+  --chart-3: #78716c;
+  --chart-4: #a8a29e;
+  --chart-5: #44403c;
+  --radius: 0.625rem;
+
+  /* Chrome that is neither card nor background: headers, rails, footers. */
+  --surface-raised: #f5f2ec;
+  --surface-hover: #efeae1;
+
+  /* Message states. Each pairs a fill with the border that reads on top of it. */
+  --bubble-self: #fff7ed;
+  --bubble-self-border: #fdba74;
+  --bubble-mention: #fef3c7;
+  --bubble-mention-border: #fbbf24;
+  --bubble-recalled: #fdf2f4;
+  --bubble-recalled-border: #fecdd3;
+  --notice: #efeae1;
+  --notice-foreground: #78716c;
+  --highlight: #fde68a;
+  --highlight-foreground: #1c1917;
+
+  /* Status colours used by the transport/phase chrome. */
+  --success: #047857;
+  --warning: #b45309;
+  --warning-surface: #fffbeb;
+  --warning-border: #fde68a;
+
+  --sidebar: #f5f2ec;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #ea580c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efeae1;
+  --sidebar-accent-foreground: #c2410c;
+  --sidebar-border: #e5dfd5;
+  --sidebar-ring: #fb923c;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/*
+ * Agent sidebar surface.
+ *
+ * This scope used to redeclare the whole warm palette, because the shadcn primitives it reuses
+ * (message, bubble, input-group, empty, item) paint themselves from `--primary` / `--muted` /
+ * `--border` and those were neutral by default. The palette now lives at `:root` (ADR-0004
+ * decision V), so all that is left here is the one thing that genuinely differs: every control in
+ * the sidebar is a size down, and the corner radius has to come down with it.
+ */
+[data-agent-surface] {
+  --radius: 0.5rem;
+}
+
+/*
+ * Compact typography for agent Markdown (`AgentMarkdown`).
+ *
+ * Streamdown paints itself for a full-width page: `text-3xl` headings, `my-4` between blocks,
+ * `px-4 py-2` table cells. The sidebar is a third of the window, so the scale is retuned here in
+ * one place — against the shared type tokens, one step down from the IM side — instead of
+ * re-implementing a dozen renderers through the `components` prop. These rules sit outside `@layer`, which is what lets them win over the
+ * utility classes Streamdown ships with regardless of specificity.
+ */
+[data-agent-markdown] {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+[data-agent-markdown="thinking"] {
+  font-size: var(--text-xs);
+}
+
+[data-agent-markdown] > * > * + * {
+  margin-top: 0.5rem;
+}
+
+[data-agent-markdown] :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--foreground);
+}
+
+[data-agent-markdown] > * > :is(h1, h2, h3, h4, h5, h6):first-child {
+  margin-top: 0;
+}
+
+[data-agent-markdown] h1 {
+  font-size: var(--text-base);
+}
+
+[data-agent-markdown] h2 {
+  font-size: var(--text-sm);
+}
+
+[data-agent-markdown] :is(h3, h4, h5, h6) {
+  font-size: var(--text-xs);
+}
+
+[data-agent-markdown] :is(ul, ol) {
+  padding-left: 1.15rem;
+  list-style-position: outside;
+}
+
+[data-agent-markdown] li {
+  padding: 0;
+  margin: 0.1rem 0;
+}
+
+[data-agent-markdown] li > :is(ul, ol) {
+  margin-top: 0.1rem;
+}
+
+[data-agent-markdown] [data-streamdown="inline-code"] {
+  padding: 0.05rem 0.25rem;
+  font-size: var(--text-xs);
+  color: var(--accent-foreground);
+  background-color: var(--muted);
+}
+
+[data-agent-markdown] [data-streamdown="code-block"] {
+  margin: 0.5rem 0;
+  padding: 0;
+  gap: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+[data-agent-markdown] [data-streamdown="code-block-header"] {
+  height: auto;
+  padding: 0.15rem 0.5rem;
+  font-size: var(--text-2xs);
+  border-bottom: 1px solid var(--border);
+}
+
+[data-agent-markdown] [data-streamdown="code-block-body"] {
+  padding: 0.4rem 0.5rem;
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  border: 0;
+  border-radius: 0;
+}
+
+[data-agent-markdown] [data-streamdown="table-wrapper"] {
+  margin: 0.5rem 0;
+  padding: 0;
+  gap: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+/*
+ * A table renders in full; the reader scrolls the transcript, not the table (S-45).
+ *
+ * Streamdown caps the scroll box at `tableMaxHeight` and hands it to an inner `<div>` as an
+ * inline `max-height`, which no utility class can outrank — hence `!important` here alongside
+ * passing `tableMaxHeight="none"` from `AgentMarkdown`. Horizontal overflow stays scrollable:
+ * a wide table has nowhere else to go in a sidebar this narrow.
+ */
+[data-agent-markdown] [data-streamdown="table-wrapper"] > div {
+  border: 0;
+  border-radius: 0;
+  max-height: none !important;
+  overflow-y: visible;
+}
+
+[data-agent-markdown] :is([data-streamdown="table-header-cell"], [data-streamdown="table-cell"]) {
+  padding: 0.2rem 0.5rem;
+  font-size: var(--text-xs);
+}
+
+[data-agent-markdown] [data-streamdown="blockquote"] {
+  margin: 0.5rem 0;
+  padding-left: 0.5rem;
+  border-left-width: 2px;
+  font-style: normal;
+}
+
+[data-agent-markdown] [data-streamdown="horizontal-rule"] {
+  margin: 0.6rem 0;
+}
+
+[data-agent-markdown] [data-streamdown="link"] {
+  color: var(--primary);
+}
+
+[data-agent-markdown] [data-streamdown="image"] {
+  margin: 0.4rem 0;
+  border-radius: 0.375rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}

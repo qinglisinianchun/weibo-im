@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reveal-desktop-log"
+description = "Enables the reveal_desktop_log command without any pre-configured scope."
+commands.allow = ["reveal_desktop_log"]
+
+[[permission]]
+identifier = "deny-reveal-desktop-log"
+description = "Denies the reveal_desktop_log command without any pre-configured scope."
+commands.deny = ["reveal_desktop_log"]

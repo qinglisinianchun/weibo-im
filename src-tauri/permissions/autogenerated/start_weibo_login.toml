@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-start-weibo-login"
+description = "Enables the start_weibo_login command without any pre-configured scope."
+commands.allow = ["start_weibo_login"]
+
+[[permission]]
+identifier = "deny-start-weibo-login"
+description = "Denies the start_weibo_login command without any pre-configured scope."
+commands.deny = ["start_weibo_login"]

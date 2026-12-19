@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-weibo-logout"
+description = "Enables the weibo_logout command without any pre-configured scope."
+commands.allow = ["weibo_logout"]
+
+[[permission]]
+identifier = "deny-weibo-logout"
+description = "Denies the weibo_logout command without any pre-configured scope."
+commands.deny = ["weibo_logout"]

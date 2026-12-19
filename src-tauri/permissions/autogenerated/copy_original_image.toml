@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-copy-original-image"
+description = "Enables the copy_original_image command without any pre-configured scope."
+commands.allow = ["copy_original_image"]
+
+[[permission]]
+identifier = "deny-copy-original-image"
+description = "Denies the copy_original_image command without any pre-configured scope."
+commands.deny = ["copy_original_image"]

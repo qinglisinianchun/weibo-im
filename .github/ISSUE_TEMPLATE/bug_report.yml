@@ -1,0 +1,37 @@
+name: 问题反馈
+description: 反馈 Weibo IM 的使用问题
+body:
+  - type: markdown
+    attributes:
+      value: "[Windows 启动失败？](https://github.com/someblue/weibo-im/blob/main/docs/windows-startup-feedback.md) 没有本次日志也可以反馈。"
+  - type: dropdown
+    id: area
+    attributes:
+      label: 在哪里遇到了问题？
+      options:
+        - 启动或登录
+        - 聊天与搜索
+        - 媒体或附件
+        - 通知
+        - Agent
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 怎样重现？
+      description: 请使用虚构的人名和消息。请勿附上 Cookie、私信原文或未经处理的聊天截图。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际看到什么？原本期待什么？
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 应用版本与诊断
+      description: 从 App 设置打开反馈时会自动填写。可在提交前编辑。

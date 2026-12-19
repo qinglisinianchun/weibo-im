@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-renew-weibo-session"
+description = "Enables the renew_weibo_session command without any pre-configured scope."
+commands.allow = ["renew_weibo_session"]
+
+[[permission]]
+identifier = "deny-renew-weibo-session"
+description = "Denies the renew_weibo_session command without any pre-configured scope."
+commands.deny = ["renew_weibo_session"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-save-custom-agent"
+description = "Enables the save_custom_agent command without any pre-configured scope."
+commands.allow = ["save_custom_agent"]
+
+[[permission]]
+identifier = "deny-save-custom-agent"
+description = "Denies the save_custom_agent command without any pre-configured scope."
+commands.deny = ["save_custom_agent"]

@@ -1,0 +1,23 @@
+Started by Astro on 2026-09-05. Headers verified from each child process before accepting work.
+
+Backend
+model: gemini-3.8-flash-high
+provider: cpa
+reasoning effort: high
+session id: 01a06fb0-49bb-7b82-855a-a709725f572a
+
+Client
+model: gemini-3.8-flash-high
+provider: cpa
+reasoning effort: high
+session id: 01a06fb0-6342-7360-a46b-ad6203987a03
+
+Tests
+model: gemini-3.8-flash-high
+provider: cpa
+reasoning effort: high
+session id: 01a06fb0-9807-7bd1-8512-556b3676e7dd
+
+Each child used CODEX_HOME=$HOME/.codex, codex exec --profile gemini --model gemini-3.8-flash-high -c model_reasoning_effort="high".
+The explicit effort override is necessary: the installed profile defaults to medium.
+No OpenAI-model fallback was used for these delegated implementation tasks.

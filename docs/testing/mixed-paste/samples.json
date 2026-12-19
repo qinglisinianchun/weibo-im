@@ -1,0 +1,303 @@
+[
+  {
+    "id": "paragraph",
+    "sourceHTML": "<p>本周读第三章</p><img src=\"{{APNG_DATA_URI}}\" alt=\"\">",
+    "plain": "本周读第三章\n\n",
+    "webimTextarea": "本周读第三章\n\n",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前本周读第三章\n\n后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "inline",
+    "sourceHTML": "<span>本周读第三章</span><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\">",
+    "plain": "本周读第三章红蓝交替方块",
+    "webimTextarea": "本周读第三章红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前本周读第三章后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "rich-editor",
+    "sourceHTML": "<div contenteditable=\"true\"><b>本周读第三章</b><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\"></div>",
+    "plain": "本周读第三章红蓝交替方块",
+    "webimTextarea": "本周读第三章红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前本周读第三章后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "figure",
+    "sourceHTML": "<figure><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\"><figcaption>本周读第三章</figcaption></figure>",
+    "plain": "红蓝交替方块\n本周读第三章",
+    "webimTextarea": "红蓝交替方块\n本周读第三章",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前本周读第三章后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "image-alt",
+    "sourceHTML": "<img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\">",
+    "plain": "红蓝交替方块",
+    "webimTextarea": "红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前旧后",
+    "selection": "旧",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "alt-filename",
+    "sourceHTML": "<img src=\"{{APNG_DATA_URI}}\" alt=\"red-blue.apng\">",
+    "plain": "red-blue.apng",
+    "webimTextarea": "red-blue.apng",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前旧后",
+    "selection": "旧",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "alt-url",
+    "sourceHTML": "<img src=\"{{APNG_DATA_URI}}\" alt=\"https://example.invalid/red-blue.apng\">",
+    "plain": "https://example.invalid/red-blue.apng",
+    "webimTextarea": "https://example.invalid/red-blue.apng",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前旧后",
+    "selection": "旧",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "linked-empty",
+    "sourceHTML": "<a href=\"https://example.invalid/red-blue.apng\"><img src=\"{{APNG_DATA_URI}}\" alt=\"\"></a>",
+    "plain": "",
+    "webimTextarea": "",
+    "webimEvents": [],
+    "before": "前旧后",
+    "after": "前旧后",
+    "selection": "旧",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "linked-image",
+    "sourceHTML": "<a href=\"https://example.invalid/red-blue.apng\"><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\"></a>",
+    "plain": "红蓝交替方块",
+    "webimTextarea": "红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前旧后",
+    "selection": "旧",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "visible-url",
+    "sourceHTML": "<span>https://example.invalid/red-blue.apng</span><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\">",
+    "plain": "https://example.invalid/red-blue.apng红蓝交替方块",
+    "webimTextarea": "https://example.invalid/red-blue.apng红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前https://example.invalid/red-blue.apng后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "visible-file",
+    "sourceHTML": "<span>red-blue.apng</span><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\">",
+    "plain": "red-blue.apng红蓝交替方块",
+    "webimTextarea": "red-blue.apng红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前red-blue.apng后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "same-as-alt",
+    "sourceHTML": "<span>红蓝交替方块</span><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\">",
+    "plain": "红蓝交替方块红蓝交替方块",
+    "webimTextarea": "红蓝交替方块红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前红蓝交替方块后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "explicit-repeat",
+    "sourceHTML": "<b>本周读第三章</b><br><i>本周读第三章</i><img src=\"{{APNG_DATA_URI}}\" alt=\"红蓝交替方块\">",
+    "plain": "本周读第三章\n本周读第三章红蓝交替方块",
+    "webimTextarea": "本周读第三章\n本周读第三章红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前本周读第三章\n本周读第三章后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "image-url-selected",
+    "sourceHTML": "<a href=\"https://example.invalid/red-blue.apng\">https://example.invalid/red-blue.apng</a>",
+    "plain": "https://example.invalid/red-blue.apng",
+    "webimTextarea": "https://example.invalid/red-blue.apng",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前https://example.invalid/red-blue.apng后",
+    "after": "前https://example.invalid/red-blue.apng后",
+    "selection": "",
+    "attachments": []
+  },
+  {
+    "id": "file-label-selected",
+    "sourceHTML": "<span>red-blue.apng</span>",
+    "plain": "red-blue.apng",
+    "webimTextarea": "red-blue.apng",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前red-blue.apng后",
+    "after": "前red-blue.apng后",
+    "selection": "",
+    "attachments": []
+  },
+  {
+    "id": "text-only",
+    "sourceHTML": "<p>本周读第三章</p>",
+    "plain": "本周读第三章",
+    "webimTextarea": "本周读第三章",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前本周读第三章后",
+    "after": "前本周读第三章后",
+    "selection": "",
+    "attachments": []
+  },
+  {
+    "id": "image-only",
+    "sourceHTML": "<img src=\"{{APNG_DATA_URI}}\" alt=\"\">",
+    "plain": "",
+    "webimTextarea": "",
+    "webimEvents": [],
+    "before": "前旧后",
+    "after": "前旧后",
+    "selection": "旧",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "literal",
+    "sourceHTML": "<span>&lt;b&gt;注&lt;/b&gt; &amp; 清单</span><img src=\"{{APNG_DATA_URI}}\" alt=\"\">",
+    "plain": "<b>注</b> & 清单",
+    "webimTextarea": "<b>注</b> & 清单",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前<b>注</b> & 清单后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "whitespace",
+    "sourceHTML": "<pre>  第一行  &#10;第二行&#10;&#10;</pre><img src=\"{{APNG_DATA_URI}}\" alt=\"\">",
+    "plain": "  第一行  \n第二行\n\n",
+    "webimTextarea": "  第一行  \n第二行\n\n",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前旧后",
+    "after": "前  第一行  \n第二行\n\n后",
+    "selection": "",
+    "attachments": [
+      "image.apng"
+    ]
+  },
+  {
+    "id": "remote-caption",
+    "sourceHTML": "<p>本周读第三章</p><img src=\"https://example.invalid/red-blue.apng\" alt=\"红蓝交替方块\">",
+    "plain": "本周读第三章\n\n红蓝交替方块",
+    "webimTextarea": "本周读第三章\n\n红蓝交替方块",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前本周读第三章\n\n\n红蓝交替方块后",
+    "after": "前本周读第三章\n\n\n红蓝交替方块后",
+    "selection": "",
+    "attachments": []
+  },
+  {
+    "id": "plain-anchor",
+    "sourceHTML": "<a href=\"https://example.invalid/red-blue.apng\">样例插图</a>",
+    "plain": "样例插图",
+    "webimTextarea": "样例插图",
+    "webimEvents": [
+      "pasteText"
+    ],
+    "before": "前样例插图后",
+    "after": "前样例插图后",
+    "selection": "",
+    "attachments": []
+  }
+]
